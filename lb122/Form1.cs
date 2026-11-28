@@ -9,6 +9,7 @@ namespace lb122
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
             comboBoxBank.SelectedIndex = 0;
         }
 
