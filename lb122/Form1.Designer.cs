@@ -41,7 +41,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(42, 97);
+            label1.Location = new System.Drawing.Point(20, 18);
             label1.Name = "label1";
             label1.Size = new Size(84, 15);
             label1.TabIndex = 0;
@@ -50,7 +50,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(218, 97);
+            label2.Location = new System.Drawing.Point(200, 18);
             label2.Name = "label2";
             label2.Size = new Size(48, 15);
             label2.TabIndex = 1;
@@ -59,7 +59,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(357, 97);
+            label3.Location = new System.Drawing.Point(380, 18);
             label3.Name = "label3";
             label3.Size = new Size(33, 15);
             label3.TabIndex = 2;
@@ -67,41 +67,43 @@
             // 
             // labelResult
             // 
-            labelResult.AutoSize = true;
-            labelResult.Location = new Point(371, 185);
+            labelResult.AutoSize = false;
+            labelResult.Location = new System.Drawing.Point(20, 134);
             labelResult.Name = "labelResult";
-            labelResult.Size = new Size(39, 15);
+            labelResult.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            labelResult.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            labelResult.Size = new System.Drawing.Size(520, 48);
             labelResult.TabIndex = 3;
             labelResult.Text = "Result";
             // 
             // textBoxAmount
             // 
-            textBoxAmount.Location = new Point(42, 115);
+            textBoxAmount.Location = new System.Drawing.Point(20, 40);
             textBoxAmount.Name = "textBoxAmount";
-            textBoxAmount.Size = new Size(100, 23);
+            textBoxAmount.Size = new System.Drawing.Size(160, 23);
             textBoxAmount.TabIndex = 4;
             // 
             // textBoxMonths
             // 
-            textBoxMonths.Location = new Point(198, 115);
+            textBoxMonths.Location = new System.Drawing.Point(200, 40);
             textBoxMonths.Name = "textBoxMonths";
-            textBoxMonths.Size = new Size(100, 23);
+            textBoxMonths.Size = new System.Drawing.Size(160, 23);
             textBoxMonths.TabIndex = 5;
             // 
             // comboBoxBank
             // 
             comboBoxBank.FormattingEnabled = true;
             comboBoxBank.Items.AddRange(new object[] { "PrivatBank", "MonoBank", "OschadBank" });
-            comboBoxBank.Location = new Point(318, 115);
+            comboBoxBank.Location = new System.Drawing.Point(380, 40);
             comboBoxBank.Name = "comboBoxBank";
-            comboBoxBank.Size = new Size(121, 23);
+            comboBoxBank.Size = new System.Drawing.Size(160, 23);
             comboBoxBank.TabIndex = 6;
             // 
             // button1
             // 
-            button1.Location = new Point(177, 174);
+            button1.Location = new System.Drawing.Point(20, 84);
             button1.Name = "button1";
-            button1.Size = new Size(106, 36);
+            button1.Size = new System.Drawing.Size(520, 34);
             button1.TabIndex = 7;
             button1.Text = "Calculate";
             button1.UseVisualStyleBackColor = true;
@@ -111,7 +113,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new System.Drawing.Size(560, 200);
             Controls.Add(button1);
             Controls.Add(comboBoxBank);
             Controls.Add(textBoxMonths);
