@@ -87,7 +87,6 @@
             textBoxMonths.Name = "textBoxMonths";
             textBoxMonths.Size = new Size(100, 23);
             textBoxMonths.TabIndex = 5;
-            textBoxMonths.TextChanged += textBoxMonths_TextChanged;
             // 
             // comboBoxBank
             // 
@@ -123,7 +122,6 @@
             Controls.Add(label1);
             Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }

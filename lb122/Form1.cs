@@ -1,61 +1,57 @@
+﻿using System.Globalization;
+
 namespace lb122
 {
     public partial class Form1 : Form
     {
+        private readonly CreditCalculator calculator = new CreditCalculator();
+
         public Form1()
         {
             InitializeComponent();
+            comboBoxBank.SelectedIndex = 0;
         }
-        CreditCalculator calculator = new CreditCalculator();
-        private void Form1_Load(object sender, EventArgs e)
+
+        private ICreditStrategy? GetSelectedStrategy() => comboBoxBank.SelectedItem?.ToString() switch
         {
+            "PrivatBank" => new PrivatBankStrategy(),
+            "MonoBank" => new MonoBankStrategy(),
+            "OschadBank" => new OschadBankStrategy(),
+            _ => null,
+        };
 
-        }
-
-        private void textBoxAmount_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBoxMonths_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-        private ICreditStrategy GetSelectedStrategy()
-        {
-            switch (comboBoxBank.SelectedItem.ToString())
-            {
-                case "PrivatBank":
-                    return new PrivatBankStrategy();
-
-                case "MonoBank":
-                    return new MonoBankStrategy();
-
-                case "OschadBank":
-                    return new OschadBankStrategy();
-
-                default:
-                    return null;
-            }
-        }
         private void button1_Click(object sender, EventArgs e)
         {
-            try
+            // Раніше будь-яка помилка ловилась порожнім catch і показувалась як
+            // "Invalid input", тож було незрозуміло, яке саме поле неправильне.
+            string amountText = textBoxAmount.Text.Trim().Replace(',', '.');
+            if (!double.TryParse(amountText, NumberStyles.Float, CultureInfo.InvariantCulture, out double amount) || amount <= 0)
             {
-                double amount = Convert.ToDouble(textBoxAmount.Text);
-                int months = Convert.ToInt32(textBoxMonths.Text);
-
-                ICreditStrategy strategy = GetSelectedStrategy();
-                calculator.SetStrategy(strategy);
-
-                double overpayment = calculator.Calculate(amount, months);
-
-                labelResult.Text = "Overpayment: " + overpayment.ToString("F2") + " UAH";
+                ShowInputError("Credit amount must be a positive number.", textBoxAmount);
+                return;
             }
-            catch
+
+            if (!int.TryParse(textBoxMonths.Text.Trim(), out int months) || months <= 0)
             {
-                MessageBox.Show("Invalid input");
+                ShowInputError("Months must be a positive whole number.", textBoxMonths);
+                return;
             }
+
+            if (GetSelectedStrategy() is not { } strategy)
+            {
+                ShowInputError("Select a bank.", comboBoxBank);
+                return;
+            }
+
+            calculator.SetStrategy(strategy);
+            double overpayment = calculator.Calculate(amount, months);
+            labelResult.Text = $"{strategy.GetBankName()} overpayment: {overpayment:F2} UAH";
+        }
+
+        private void ShowInputError(string message, Control field)
+        {
+            MessageBox.Show(this, message, "Invalid input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            field.Focus();
         }
     }
 }
